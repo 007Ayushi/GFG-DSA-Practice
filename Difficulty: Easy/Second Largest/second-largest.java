@@ -1,16 +1,22 @@
 class Solution {
     public int getSecondLargest(int[] arr) {
         // code here
-        Arrays.sort(arr);
-        int j=arr.length-1;
-        while(j>0){
-            if(arr[j]==arr[j-1]){
-                j--;
-            }
-            else{
-                return arr[j-1];
+        // 1st Approach 
+        
+        int smx=Integer.MIN_VALUE;
+        int mx=Integer.MIN_VALUE;
+        
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]>mx){
+                mx=arr[i];
             }
         }
-        return -1;
+        
+        for(int i=0;i<arr.length;i++){
+            if(mx!=arr[i] && arr[i]>smx){
+                smx=arr[i];
+            }
+        }
+        return smx==Integer.MIN_VALUE?-1:smx;
     }
 }
