@@ -11,6 +11,9 @@ class Solution {
     //  }
     //   return factors_sum==n;
     
+    
+    //tc->O(squart(n)) and sc=O(1)
+    if(n==1)return false;
     int sum=1;
     for(int i=2;i*i<=n;i++){
         
