@@ -1,23 +1,32 @@
 class Solution {
     public int mostFreqEle(int[] arr) {
         // code here
-      HashMap<Integer, Integer> freqMap = new HashMap<>();
-             for (int i = 0; i < arr.length; i++) {
-                 freqMap.put(arr[i], freqMap.getOrDefault(arr[i], 0) + 1);
-             }
-             // Step 2: Find the max frequency
-             int maxFreq = 0;
-             int maxEle = Integer.MIN_VALUE;
-            for (Map.Entry<Integer,Integer>entry:freqMap.entrySet()){
-                int num = entry.getKey();
-                int freq = entry.getValue();
-                if (freq>maxFreq){
-                    maxFreq = freq;
-                    maxEle = num;
-                } else if (freq == maxFreq) {
-                    maxEle = Math.max(maxEle,num);
-                }
-            }
-            return maxEle;
+       
+       HashMap<Integer,Integer> mp=new HashMap<>();
+       
+       for(int i=0;i<arr.length;i++){
+           if(mp.containsKey(arr[i])){
+               int frq=mp.get(arr[i]);
+               mp.put(arr[i],frq+1);
+           }
+           else{
+               mp.put(arr[i],1);
+           }
+       }
+       
+       
+       int mx_frq=Integer.MIN_VALUE;
+       int max_ele=0;
+       for(int ele:mp.keySet()){
+           int frq=mp.get(ele);
+           if(frq>mx_frq){
+               mx_frq=frq;
+              max_ele=ele;
+           }
+           else if(frq==mx_frq){
+               max_ele=Math.max(ele,max_ele);
+           }
+       }
+       return max_ele;
     }
 }
