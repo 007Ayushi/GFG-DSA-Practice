@@ -2,31 +2,36 @@ class Solution {
     public int mostFreqEle(int[] arr) {
         // code here
        
-       HashMap<Integer,Integer> mp=new HashMap<>();
+       int n=arr.length;
+       int min=Integer.MAX_VALUE;
+       int max=Integer.MIN_VALUE;
        
        for(int i=0;i<arr.length;i++){
-           if(mp.containsKey(arr[i])){
-               int frq=mp.get(arr[i]);
-               mp.put(arr[i],frq+1);
+           min=Math.min(arr[i],min);
+           max=Math.max(arr[i],max);
+       }
+       
+       int []frq=new int[max-min+1];
+       
+       
+       int mx_frq=0;
+       int max_ele=Integer.MIN_VALUE;
+       for(int i=0;i<arr.length;i++){
+           frq[arr[i]-min]++;
+       }
+       
+       //find the most frequent element
+       for(int i=0;i<frq.length;i++){
+           
+           if(frq[i]>mx_frq){
+               mx_frq=frq[i];
+               max_ele=i+min;   
            }
-           else{
-               mp.put(arr[i],1);
+           else if(frq[i]==mx_frq){
+               max_ele=Math.max(max_ele,i+min);
            }
        }
        
-       
-       int mx_frq=Integer.MIN_VALUE;
-       int max_ele=0;
-       for(int ele:mp.keySet()){
-           int frq=mp.get(ele);
-           if(frq>mx_frq){
-               mx_frq=frq;
-              max_ele=ele;
-           }
-           else if(frq==mx_frq){
-               max_ele=Math.max(ele,max_ele);
-           }
-       }
        return max_ele;
     }
 }
